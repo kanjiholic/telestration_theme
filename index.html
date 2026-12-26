@@ -1,64 +1,48 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="ja">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2487.5">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>おえかき伝言ゲーム お題ジェネレーター</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="ja"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;おえかき伝言ゲーム お題ジェネレーター&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="stylesheet" href="style.css"&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;header&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;おえかき伝言ゲーム&lt;br&gt;お題ジェネレーター&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;main&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card" id="promptCard"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="placeholder" id="placeholderText"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>ボタンを押してお題を表示してください</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prompt-content hidden" id="promptContent"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="word-box modifier-box"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="label"&gt;どうしてる？&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="word" id="modifierText"&gt;&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="word-box noun-box"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="label"&gt;だれ・なにが？&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="word" id="nounText"&gt;&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="controls"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="generateBtn" class="btn btn-primary"&gt;お題を生成する！&lt;/button&gt;</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="sub-controls"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="rerollModifierBtn" class="btn btn-secondary" disabled&gt;修飾語だけ変える&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="rerollNounBtn" class="btn btn-secondary" disabled&gt;名詞だけ変える&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="resetBtn" class="btn btn-reset" disabled&gt;リセット（お題を隠す）&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="data.js"&gt;&lt;/script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="script.js"&gt;&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+  <div class="container">
+    <header>
+      <h1>おえかき伝言ゲーム<br>お題ジェネレーター</h1>
+    </header>
+
+    <main>
+      <div class="card" id="promptCard">
+        <div class="placeholder" id="placeholderText">
+          ボタンを押してお題を表示してください
+        </div>
+        <div class="prompt-content hidden" id="promptContent">
+          <div class="word-box modifier-box">
+            <span class="label">どうしてる？</span>
+            <p class="word" id="modifierText"></p>
+          </div>
+          <div class="word-box noun-box">
+            <span class="label">だれ・なにが？</span>
+            <p class="word" id="nounText"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="generateBtn" class="btn btn-primary">お題を生成する！</button>
+        
+        <div class="sub-controls">
+          <button id="rerollModifierBtn" class="btn btn-secondary" disabled>修飾語だけ変える</button>
+          <button id="rerollNounBtn" class="btn btn-secondary" disabled>名詞だけ変える</button>
+        </div>
+
+        <button id="resetBtn" class="btn btn-reset" disabled>リセット（お題を隠す）</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
