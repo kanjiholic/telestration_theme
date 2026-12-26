@@ -39,7 +39,47 @@
 
         <button id="resetBtn" class="btn btn-reset" disabled>リセット（お題を隠す）</button>
       </div>
+
+      <!-- タイマーセクション -->
+      <section class="timer-section" id="timerSection">
+        <div class="timer-status" id="timerStatus">おえかきタイマー（1分＋ロスタイム10秒）</div>
+        <div class="timer-display" id="timerDisplay">01:00</div>
+        <div class="timer-controls">
+          <button id="timerStartBtn" class="btn btn-timer">スタート</button>
+          <button id="timerResetBtn" class="btn btn-timer-reset">リセット</button>
+        </div>
+      </section>
+
+      <!-- 履歴ボタン -->
+      <div class="history-trigger">
+        <button id="openHistoryBtn" class="btn btn-history">お題の履歴を見る</button>
+      </div>
     </main>
+  </div>
+
+  <!-- 履歴確認モーダル -->
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>履歴の表示確認</h2>
+      <p>本当に履歴を表示しますか？<br><span class="modal-note">（次の人にお題が見えないようご注意ください）</span></p>
+      <div class="modal-buttons">
+        <button id="confirmYesBtn" class="btn btn-primary">表示する</button>
+        <button id="confirmNoBtn" class="btn btn-secondary">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 履歴一覧モーダル -->
+  <div id="historyModal" class="modal hidden">
+    <div class="modal-content history-modal-content">
+      <div class="history-header">
+        <h2>お題の履歴（直近100件）</h2>
+        <button id="closeHistoryBtn" class="btn-close">&times;</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <!-- JSで履歴がここに入ります -->
+      </div>
+    </div>
   </div>
 
   <script src="data.js"></script>

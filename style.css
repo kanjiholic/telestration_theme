@@ -60,7 +60,7 @@ header h1 {
 }
 
 .word-box {
-  padding: 12px;
+  padding: 16px 12px;
   border-radius: 12px;
 }
 
@@ -72,21 +72,6 @@ header h1 {
 .noun-box {
   background-color: #e3f2fd;
   border: 2px solid #64b5f6;
-}
-
-.label {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: bold;
-  margin-bottom: 4px;
-}
-
-.modifier-box .label {
-  color: #e65100;
-}
-
-.noun-box .label {
-  color: #1565c0;
 }
 
 .word {
@@ -161,11 +146,222 @@ header h1 {
 .btn-reset {
   background-color: #e74c3c;
   color: #fff;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .btn-reset:hover:not(:disabled) {
   background-color: #c0392b;
+}
+
+/* タイマーエリア */
+.timer-section {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 2px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.timer-section.loss-time {
+  background-color: #fff8e1;
+  border-color: #ff9800;
+}
+
+.timer-section.time-up {
+  background-color: #ffebee;
+  border-color: #e74c3c;
+}
+
+.timer-status {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #7f8c8d;
+  margin-bottom: 4px;
+}
+
+.timer-section.loss-time .timer-status {
+  color: #e65100;
+}
+
+.timer-section.time-up .timer-status {
+  color: #c62828;
+}
+
+.timer-display {
+  font-size: 3rem;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  color: #2c3e50;
+  margin-bottom: 14px;
+}
+
+.timer-section.loss-time .timer-display {
+  color: #ef6c00;
+}
+
+.timer-section.time-up .timer-display {
+  color: #c62828;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-timer {
+  background-color: #3498db;
+  color: #fff;
+}
+
+.btn-timer:hover {
+  background-color: #2980b9;
+}
+
+.btn-timer.running {
+  background-color: #f39c12;
+}
+
+.btn-timer-reset {
+  background-color: #95a5a6;
+  color: #fff;
+  width: 45%;
+}
+
+.btn-timer-reset:hover {
+  background-color: #7f8c8d;
+}
+
+/* 履歴ボタン */
+.history-trigger {
+  margin-top: 16px;
+}
+
+.btn-history {
+  background-color: transparent;
+  color: #5d6d7e;
+  border: 2px solid #bdc3c7;
+  padding: 12px;
+  font-size: 0.95rem;
+}
+
+.btn-history:hover {
+  background-color: #ecf0f1;
+}
+
+/* モーダル共通 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  color: #2c3e50;
+}
+
+.modal-content p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.modal-note {
+  font-size: 0.85rem;
+  color: #e74c3c;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* 履歴一覧モーダル */
+.history-modal-content {
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.history-header h2 {
+  margin-bottom: 0;
+  font-size: 1.15rem;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: #7f8c8d;
+  cursor: pointer;
+}
+
+.history-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-item {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border-left: 4px solid #3498db;
+}
+
+.history-item .history-num {
+  font-size: 0.75rem;
+  color: #7f8c8d;
+  margin-right: 6px;
+}
+
+.history-item .history-mod {
+  color: #d84315;
+  font-weight: bold;
+}
+
+.history-item .history-noun {
+  color: #0d47a1;
+  font-weight: bold;
+}
+
+.history-empty {
+  text-align: center;
+  color: #95a5a6;
+  padding: 20px 0;
 }
 
 /* 軽く弾むアニメーション */
