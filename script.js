@@ -150,7 +150,7 @@ function renderHistory() {
   historyList.innerHTML = "";
 
   if (history.length === 0) {
-    historyList.innerHTML = '<div class="history-empty">まだ履歴はありません</div>';
+    historyList.innerHTML = '<div class="history-empty">まだ<ruby>履歴<rt>りれき</rt></ruby>はありません</div>';
     return;
   }
 
@@ -159,51 +159,42 @@ function renderHistory() {
     div.className = "history-item";
     div.innerHTML = `
       <span class="history-num">${index + 1}.</span>
-      <span class="history-mod">${escapeHtml(item.modifier)}</span> /
-      <span class="history-noun">${escapeHtml(item.noun)}</span>
+      <span class="history-mod">${item.modifier}</span> /
+      <span class="history-noun">${item.noun}</span>
     `;
     historyList.appendChild(div);
   });
-}
-
-function escapeHtml(str) {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
 }
 
 // お題生成イベント
 generateBtn.addEventListener("click", () => {
   const mod = drawModifier();
   const noun = drawNoun();
-  modifierText.textContent = mod;
-  nounText.textContent = noun;
+  modifierText.innerHTML = mod;
+  nounText.innerHTML = noun;
   addHistory(mod, noun);
   showPrompt();
 });
 
 rerollModifierBtn.addEventListener("click", () => {
   const mod = drawModifier();
-  const noun = nounText.textContent;
-  modifierText.textContent = mod;
+  const noun = nounText.innerHTML;
+  modifierText.innerHTML = mod;
   addHistory(mod, noun);
   animateCard();
 });
 
 rerollNounBtn.addEventListener("click", () => {
-  const mod = modifierText.textContent;
+  const mod = modifierText.innerHTML;
   const noun = drawNoun();
-  nounText.textContent = noun;
+  nounText.innerHTML = noun;
   addHistory(mod, noun);
   animateCard();
 });
 
 resetBtn.addEventListener("click", () => {
-  modifierText.textContent = "";
-  nounText.textContent = "";
+  modifierText.innerHTML = "";
+  nounText.innerHTML = "";
   promptContent.classList.add("hidden");
   placeholderText.classList.remove("hidden");
   rerollModifierBtn.disabled = true;
@@ -248,22 +239,22 @@ function updateTimerUI() {
     const min = String(Math.floor(remaining / 60)).padStart(2, "0");
     const sec = String(remaining % 60).padStart(2, "0");
     timerDisplay.textContent = `${min}:${sec}`;
-    timerStatus.textContent =
+    timerStatus.innerHTML =
       elapsedSeconds === 0
-        ? "おえかきタイマー（1分＋ロスタイム10秒）"
-        : "おえかき中！";
+        ? 'おえかきタイマー（1<ruby>分<rt>ぷん</rt></ruby>＋ロスタイム10<ruby>秒<rt>びょう</rt></ruby>）'
+        : 'おえかき<ruby>中<rt>ちゅう</rt></ruby>！';
   } else if (elapsedSeconds < MAIN_TIME + LOSS_TIME) {
     const lossElapsed = elapsedSeconds - MAIN_TIME;
     timerSection.classList.add("loss-time");
-    timerStatus.textContent = "ロスタイム！ペンを置いてください！";
-    timerDisplay.textContent = `+${String(lossElapsed).padStart(2, "0")}秒`;
+    timerStatus.innerHTML = 'ロスタイム！ペンを<ruby>置<rt>お</rt></ruby>いてください！';
+    timerDisplay.innerHTML = `+${String(lossElapsed).padStart(2, "0")}<ruby>秒<rt>びょう</rt></ruby>`;
   } else {
     timerSection.classList.add("time-up");
-    timerStatus.textContent = "終了！ペンを置いてください！";
-    timerDisplay.textContent = `+${LOSS_TIME}秒`;
+    timerStatus.innerHTML = '<ruby>終了<rt>しゅうりょう</rt></ruby>！ペンを<ruby>置<rt>お</rt></ruby>いてください！';
+    timerDisplay.innerHTML = `+${LOSS_TIME}<ruby>秒<rt>びょう</rt></ruby>`;
     stopTimer();
     timerStartBtn.disabled = true;
-    timerStartBtn.textContent = "終了";
+    timerStartBtn.innerHTML = '<ruby>終了<rt>しゅうりょう</rt></ruby>';
   }
 }
 
@@ -281,12 +272,12 @@ timerStartBtn.addEventListener("click", () => {
 
   if (timerInterval !== null) {
     stopTimer();
-    timerStartBtn.textContent = "再開";
+    timerStartBtn.innerHTML = '<ruby>再開<rt>さいかい</rt></ruby>';
     return;
   }
   if (elapsedSeconds >= MAIN_TIME + LOSS_TIME) return;
 
-  timerStartBtn.textContent = "一時停止";
+  timerStartBtn.innerHTML = '<ruby>一時停止<rt>いちじていし</rt></ruby>';
   timerStartBtn.classList.add("running");
   updateTimerUI();
 
