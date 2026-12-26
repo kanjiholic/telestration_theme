@@ -33,6 +33,56 @@ const LOSS_TIME = 10; // 10秒（カウントアップ）
 let elapsedSeconds = 0;
 let timerInterval = null;
 
+// --- 効果音（Web Audio API） ---
+let audioCtx = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) {
+      audioCtx = new AudioContextClass();
+    }
+  }
+  if (audioCtx && audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+}
+
+function playTone(frequency, duration, type = "sine", startTimeOffset = 0, volume = 0.25) {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime + startTimeOffset;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.type = type;
+  osc.frequency.setValueAtTime(frequency, now);
+
+  gain.gain.setValueAtTime(volume, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start(now);
+  osc.stop(now + duration);
+}
+
+// 残り3, 2, 1秒の「ピッ」
+function playCountdownSound() {
+  playTone(880, 0.12, "sine", 0, 0.25);
+}
+
+// 1分経過（ロスタイム開始）の「ピピーッ！」
+function playLossTimeSound() {
+  playTone(1046, 0.15, "triangle", 0, 0.3);
+  playTone(1318, 0.35, "triangle", 0.18, 0.3);
+}
+
+// ロスタイム終了（+10秒）の「ブーッ！」
+function playTimeUpSound() {
+  playTone(220, 0.7, "sawtooth", 0, 0.2);
+}
+
 // 重複防止用の残りリスト（プール）
 let modifierPool = [];
 let nounPool = [];
@@ -226,6 +276,9 @@ function stopTimer() {
 }
 
 timerStartBtn.addEventListener("click", () => {
+  // スマホ向けにユーザー操作のタイミングで音声を有効化
+  initAudio();
+
   if (timerInterval !== null) {
     stopTimer();
     timerStartBtn.textContent = "再開";
@@ -239,6 +292,16 @@ timerStartBtn.addEventListener("click", () => {
 
   timerInterval = setInterval(() => {
     elapsedSeconds += 1;
+
+    // 音の鳴るタイミング
+    if (elapsedSeconds === MAIN_TIME - 3 || elapsedSeconds === MAIN_TIME - 2 || elapsedSeconds === MAIN_TIME - 1) {
+      playCountdownSound();
+    } else if (elapsedSeconds === MAIN_TIME) {
+      playLossTimeSound();
+    } else if (elapsedSeconds === MAIN_TIME + LOSS_TIME) {
+      playTimeUpSound();
+    }
+
     updateTimerUI();
   }, 1000);
 });

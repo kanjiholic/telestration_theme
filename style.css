@@ -374,3 +374,12 @@ header h1 {
   50% { transform: scale(1.02); }
   100% { transform: scale(1); }
 }
+
+.header-logo {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
